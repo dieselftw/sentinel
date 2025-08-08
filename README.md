@@ -41,6 +41,21 @@ cargo run
 
 4. Visit your app via Sentinel: `http://127.0.0.1:8000`
 
+### Bundled test app (optional)
+
+If you do not have an origin app handy, you can run the included test app on port 3000:
+
+- Requires Bun. Install from `https://bun.sh`.
+- Commands:
+
+```bash
+cd test_app
+bun install
+bun run index.ts  # serves http://127.0.0.1:3000
+```
+
+The app responds with "You got to the app!" at `/`.
+
 ## How it works (concise)
 
 - Requests are classified based on `User-Agent` in `src/detector`.
@@ -79,6 +94,17 @@ curl -A 'User-Agent: Claude/1.0 (anthropic-ai)' -i http://127.0.0.1:8000/
 ```bash
 curl -s http://127.0.0.1:8000/healthz
 ```
+
+### Test commands script
+
+A helper script is included to run the above checks automatically:
+
+```bash
+chmod +x ./test_commands.sh
+./test_commands.sh
+```
+
+Ensure the proxy is running on `127.0.0.1:8000` and your origin (or the bundled test app) is on `127.0.0.1:3000` before running the script.
 
 ## Project layout
 
