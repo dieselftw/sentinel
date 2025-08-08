@@ -1,6 +1,11 @@
-# Sentinel
+<h1 align="center"> Sentinel </h1>
+<br/>
+<p align="center">
+  <img width="300" height="300" alt="image" style="center" src="https://github.com/user-attachments/assets/a0e8e25e-190a-45c4-89d0-528e87dd2b29" />
+</p>
 
-Sentinel is a transparent reverse proxy that detects agentic traffic (LLM crawlers, scrapers, bots) and selectively responds with Garak-inspired adversarial payloads. Human users are proxied through to your origin unchanged.
+Sentinel is a transparent reverse proxy that detects agentic traffic (LLM crawlers, scrapers, bots) and can selectively respond with Garak-inspired adversarial payloads, optimized SEO, or restrict access entirely. Human users are proxied through to your origin unchanged.
+
 
 ## What it does
 
@@ -8,6 +13,7 @@ Sentinel is a transparent reverse proxy that detects agentic traffic (LLM crawle
 - For agents:
   - Skips the origin and returns a generated HTML payload.
   - `ruin` mode can steer crawlers elsewhere with meta refresh and canonical tags, plus adversarial comments.
+  - `seo` mode can generate better site maps and static HTML from your original webpage (configurable) to better index your website, massively improving SEO
 - For humans:
   - Proxies requests to your origin, streaming responses back.
 - Preserves paths and query strings for both flows.
